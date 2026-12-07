@@ -1,0 +1,3 @@
+# Keep the exact source and protocol bytes from the competition archive.
+/players/** -text
+/referee/** -text
