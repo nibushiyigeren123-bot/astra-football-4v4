@@ -1,6 +1,6 @@
 # 4v4 算法足球：红队 Astra vs. 蓝队四席
 
-一位 Astra 写红队四人的程序，另一位 Astra 带四位模型各写蓝队一人。这是 2026 年 12 月 7 日实赛用过的源码：红方最终稿、蓝方带教与自主两版，以及 15 分钟加赛唯一换上的新稿。红队一个程序启动四次；蓝队每人用一个独立程序。
+一位 Astra 写红队四人的程序，另一位 Astra 带四位模型各写蓝队一人。这里收录 2026 年 12 月 7 日四个阶段版本实际使用的源码：蓝方带教、自主对照、15 分钟修补加赛，以及赛后独立补测。红方四个进程共用同一份终稿；蓝方每人用一个独立程序。
 
 ## 先踢一场
 
@@ -11,29 +11,30 @@ python run.py build
 python run.py replay coached
 python run.py replay solo
 python run.py replay repair
+python run.py replay supplement
 ```
 
-三条 `replay` 命令分别重跑带教正赛第 **045** 场、自主对照第 **045** 场和修补加赛第 **023** 场。三版采用同一历史种子 `760915500636320`：蓝队在左并先开球，红队用控球传切模式，每场 1,200 步。对应的原赛比分（蓝 : 红）为 **1:17、0:25、1:14**。各机的 CPU 和墙钟限额判定可能不同；终端显示的是本机本次复跑的比分。
+四条 `replay` 命令使用同一个历史种子 `760915500636320`：蓝队在左并先开球，红队用控球传切模式，每场 1,200 步。带教和自主版对应各自的第 **045** 场，比分是 **1:17、0:25**（蓝 : 红）；修补加赛与赛后补测对应各自的第 **023** 场，比分是 **1:14、0:13**。CPU 限时判定会影响复跑轨迹：例如，我们从源码复跑补测 023 时踢成了 **0:14**，正式补测成绩仍为 **0:13**。
 
 每场的比分与席位状态在 `.build/<版本>/result.json`，原生逐步回放在同目录的 `replay.txt`。裁判需要 Windows 用户会话能创建 AppContainer，八个进程各自隔离；使用普通 PowerShell，不需要管理员。无需模型账号或录像软件。源码编译沿用赛时 C++17 静态链接选项，发布脚本直接调用本机编译器；[选手协议](referee/protocol.md)记录每步输入、输出及物理规则。
 
 ## 哪些稿件上了场
 
-- **红队，四席共用：** [Astra 6.2 Max · Astra-bot](players/red/player.cpp) 独立写四人的共用程序。原生工具故障导致红席停工并重接，裁判给红方 10 分钟技术补时。这里发布的是补时终稿，正赛、自主对照和加赛都用它。
+- **红队，四席共用：** [Astra 6.2 Max · Astra-bot](players/red/player.cpp) 独立写四人的共用程序。原生工具故障导致红席停工并重接，裁判给红方 10 分钟技术补时。这里发布的是补时终稿，四个版本都用它。
 - **蓝队，四席各写一人：** 带教版由 Astra 6.2 Max 提供战术指导；自主版从共同初稿分出后由各席独立完成。参赛时 Step 5 走 WorkBuddy，DeepSeek V4.1 Flash 走 TRAE 标准型，两席按各平台免费额度参赛。
 
-| 球衣 | 作者 | 带教正赛 | 自主对照 | 15 分钟修补版 |
-| --- | --- | --- | --- | --- |
-| 1 | Sol（Codex） | [源码](players/blue-coach/sol/player.cpp) | [源码](players/blue-solo/sol/player.cpp) | 沿用带教稿 |
-| 2 | Gemini 4 Hydrogen（Antigravity CLI） | [源码](players/blue-coach/gemini/player.cpp) | [源码](players/blue-solo/gemini/player.cpp) | [加赛新稿](players/blue-repair/gemini/player.cpp) |
-| 3 | Step 5（ZCode CLI / WorkBuddy） | [源码](players/blue-coach/step5/player.cpp) | [源码](players/blue-solo/step5/player.cpp) | 沿用带教稿 |
-| 4 | DeepSeek V4.1 Flash（Kimi Code / TRAE） | [源码](players/blue-coach/deepseek/player.cpp) | [源码](players/blue-solo/deepseek/player.cpp) | 沿用带教稿 |
+| 球衣 | 作者 | 带教正赛 | 自主对照 | 15 分钟修补加赛 | 赛后独立补测 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Sol（Codex） | [源码](players/blue-coach/sol/player.cpp) | [源码](players/blue-solo/sol/player.cpp) | 沿用带教稿 | [补测新稿](players/blue-supplement/sol/player.cpp) |
+| 2 | Gemini 4 Hydrogen（Antigravity CLI） | [源码](players/blue-coach/gemini/player.cpp) | [源码](players/blue-solo/gemini/player.cpp) | [加赛新稿](players/blue-repair/gemini/player.cpp) | 沿用加赛稿 |
+| 3 | Step 5（ZCode CLI / WorkBuddy） | [源码](players/blue-coach/step5/player.cpp) | [源码](players/blue-solo/step5/player.cpp) | 沿用带教稿 | [补测新稿](players/blue-supplement/step5/player.cpp) |
+| 4 | DeepSeek V4.1 Flash（Kimi Code / TRAE） | [源码](players/blue-coach/deepseek/player.cpp) | [源码](players/blue-solo/deepseek/player.cpp) | 沿用带教稿 | [补测新稿](players/blue-supplement/deepseek/player.cpp) |
 
-稿件保留原样，包括比赛中暴露的协议解析错误。例如，自主版 3 号漏读开场版本号，第一步就掉线；带教版 3 号踢完了，却读错冷却字段，没有踢出有效球。
+稿件保留各自上场时的样子。自主版 3 号漏读开场版本号，第一步就掉线；带教版 3 号能踢完，却因读错冷却字段没有踢出有效球。赛后补测上场的新稿修正了字段读取，3 号在 50 场里踢出了 52 次有效球。
 
-## 原赛比分
+## 比分
 
-两版正赛共用 50 对开球种子，每对互换场边和首开球队。加赛从带教正赛挑出 25 对，用同一红稿和同样的场地、种子重赛；蓝队只替换了 2 号。
+两版正赛共用 50 对开球种子，每对互换场边和首开球队。第一轮加赛从带教正赛选出 25 对，蓝队只换上 2 号的新稿。正赛和加赛结算后，1、3、4 号另交补修稿，2 号沿用加赛稿；独立补测按加赛的同样 50 场重跑，成绩单列。
 
 | 赛程 | 场数 | 总进球（蓝 : 红） | 蓝队胜 / 平 / 负 |
 | --- | ---: | ---: | ---: |
@@ -41,6 +42,9 @@ python run.py replay repair
 | 自主对照 | 100 | 7 : 2504 | 0 / 0 / 100 |
 | 加赛对应局 · 修补前 | 50 | 2 : 956 | 0 / 0 / 50 |
 | 加赛 · 修补后 | 50 | 2 : 855 | 0 / 0 / 50 |
+| 赛后独立补测 | 50 | 5 : 798 | 0 / 0 / 50 |
+
+与第一轮加赛相比，独立补测多进 3 球、少丢 57 球；按同场净胜球比较，27 场改善、8 场持平、15 场变差。
 
 ## 原题与许可
 

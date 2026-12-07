@@ -16,9 +16,12 @@ BLUE = {
     "coached": tuple(f"blue-coach/{author}" for author in AUTHORS),
     "solo": tuple(f"blue-solo/{author}" for author in AUTHORS),
     "repair": ("blue-coach/sol", "blue-repair/gemini", "blue-coach/step5", "blue-coach/deepseek"),
+    "supplement": (
+        "blue-supplement/sol", "blue-repair/gemini", "blue-supplement/step5", "blue-supplement/deepseek",
+    ),
 }
 SEED = "760915500636320"
-GAME = {"coached": "main 045", "solo": "comparison 045", "repair": "repair 023"}
+GAME = {"coached": "main 045", "solo": "comparison 045", "repair": "repair 023", "supplement": "supplement 023"}
 CXX_FLAGS = ["-std=c++17", "-O2", "-static"]
 
 
@@ -74,7 +77,7 @@ def replay(edition):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("build", help="Compile the referee and all ten submitted programs")
+    sub.add_parser("build", help="Compile the referee and the included player programs")
     match = sub.add_parser("replay", help="Rerun a historical fixture with its original seed and sides")
     match.add_argument("edition", choices=tuple(BLUE))
     args = parser.parse_args()
