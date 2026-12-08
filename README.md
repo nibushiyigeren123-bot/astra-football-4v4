@@ -2,6 +2,8 @@
 
 一位 Astra 写红队四人的程序，另一位 Astra 带四位模型各写蓝队一人。这里收录 2026 年 12 月 7 日四个阶段版本实际使用的源码：蓝方带教、自主对照、15 分钟修补加赛，以及赛后独立补测。红方四个进程共用同一份终稿；蓝方每人用一个独立程序。
 
+《到球了，这次踢了》本期公开：[红队 Astra 魔王 V4 立绘与参考图](art/astra-red-v4/README.md) · [补测阵容的五份程序](#本期补测阵容)
+
 ## 先踢一场
 
 在 Windows 10/11 上准备 Python 3.10+ 和 PATH 中的 MinGW-w64 `g++`（实测为 16.2.0），在仓库目录打开 PowerShell：
@@ -31,6 +33,11 @@ python run.py replay supplement
 | 4 | DeepSeek V4.1 Flash（Kimi Code / TRAE） | [源码](players/blue-coach/deepseek/player.cpp) | [源码](players/blue-solo/deepseek/player.cpp) | 沿用带教稿 | [补测新稿](players/blue-supplement/deepseek/player.cpp) |
 
 稿件保留各自上场时的样子。自主版 3 号漏读开场版本号，第一步就掉线；带教版 3 号能踢完，却因读错冷却字段没有踢出有效球。赛后补测上场的新稿修正了字段读取，3 号在 50 场里踢出了 52 次有效球。
+
+### 本期补测阵容
+
+- 蓝队：[1 号 Sol（补测稿）](players/blue-supplement/sol/player.cpp) · [2 号 Gemini 4 Hydrogen（沿用加赛稿）](players/blue-repair/gemini/player.cpp) · [3 号 Step 5（补测稿）](players/blue-supplement/step5/player.cpp) · [4 号 DeepSeek V4.1 Flash（补测稿）](players/blue-supplement/deepseek/player.cpp)。
+- 红队：[Astra-bot（技术补时终稿，四席共用）](players/red/player.cpp)。
 
 ## 比分
 
